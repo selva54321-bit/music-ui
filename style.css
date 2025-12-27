@@ -1,0 +1,277 @@
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- LAYOUT GRID --- */
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            display: grid;
+            /* 3 Columns: Sidebar (80px), Main Player (Flexible), Tracklist (320px) */
+            grid-template-columns: 80px 1fr 320px;
+            overflow: hidden;
+        }
+
+        /* --- COLUMN 1: SIDEBAR --- */
+        .sidebar {
+            background-color: #f9f9f9;
+            border-right: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+        }
+
+        .menu-icon {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .menu-icon:hover, .menu-icon.active {
+            color: #2ecc71; /* Green Accent */
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            margin-bottom: 40px;
+            background-image: url('https://i.pravatar.cc/100'); /* Random avatar */
+            background-size: cover;
+        }
+
+        /* --- COLUMN 2: MAIN PLAYER --- */
+        .main-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .header-title {
+            position: absolute;
+            top: 30px;
+            font-weight: 600;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        .album-art-container {
+            width: 350px;
+            height: 350px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease;
+        }
+
+        .album-art-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .song-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .song-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .artist-name {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 80%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 5px;
+            background: #eee;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 45%;
+            height: 100%;
+            background: #2ecc71;
+            border-radius: 10px;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            left: 45%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #2ecc71;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .ctrl-btn:hover { color: #333; }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            background-color: #2ecc71;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .play-btn:active { transform: scale(0.95); }
+
+        /* Device Pill */
+        .device-pill {
+            background: #f0fdf4;
+            color: #2ecc71;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- COLUMN 3: TRACK LIST --- */
+        .right-panel {
+            padding: 30px;
+            border-left: 1px solid #eee;
+            overflow-y: auto;
+        }
+
+        .right-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .track-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .track-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .track-info {
+            flex-grow: 1;
+        }
+
+        .track-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .track-artist {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .track-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* --- INTERACTIVE LOGIC (Checkbox Hack) --- */
+        #play-checkbox { display: none; }
+        
+        /* Icons */
+        .fa-pause { display: none; }
+        .fa-play { display: block; }
+
+        /* Logic: When Checked */
+        #play-checkbox:checked ~ .app-container .main-player .controls .play-btn .fa-play {
+            display: none;
+        }
+        #play-checkbox:checked ~ .app-container .main-player .controls .play-btn .fa-pause {
+            display: block;
+        }
+
+        /* Animation: Pulse the album art when playing */
+        #play-checkbox:checked ~ .app-container .main-player .album-art-container {
+            animation: pulseArt 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseArt {
+            0% { transform: scale(1); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+            50% { transform: scale(1.02); box-shadow: 0 25px 50px rgba(46, 204, 113, 0.25); }
+            100% { transform: scale(1); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        }

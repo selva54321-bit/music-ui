@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Music Player</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONTROL CHECKBOX -->
+    <input type="checkbox" id="play-checkbox">
+
+    <div class="app-container">
+        
+        <!-- 1. LEFT SIDEBAR -->
+        <div class="sidebar">
+            <div class="profile-pic"></div>
+            <i class="fas fa-compass menu-icon"></i>
+            <i class="fas fa-headphones menu-icon active"></i> <!-- Active page -->
+            <i class="far fa-heart menu-icon"></i>
+            <i class="fas fa-chart-line menu-icon"></i>
+            <div style="flex-grow: 1"></div>
+            <i class="fas fa-cog menu-icon"></i>
+        </div>
+
+        <!-- 2. MAIN PLAYER -->
+        <div class="main-player">
+            <div class="header-title">Now playing</div>
+
+            <div class="album-art-container">
+                <!-- Using a tree image similar to your reference -->
+                <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=1000&auto=format&fit=crop" alt="Album Art">
+            </div>
+
+            <div class="song-info">
+                <div class="song-title">Money Machine</div>
+                <div class="artist-name">1000 Gecks</div>
+            </div>
+
+            <div class="progress-wrapper">
+                <span>2:14</span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span>3:35</span>
+            </div>
+
+            <div class="controls">
+                <button class="ctrl-btn"><i class="fas fa-random"></i></button>
+                <button class="ctrl-btn"><i class="fas fa-step-backward"></i></button>
+                
+                <!-- PLAY BUTTON (Label triggers checkbox) -->
+                <label for="play-checkbox" class="play-btn">
+                    <i class="fas fa-play"></i>
+                    <i class="fas fa-pause"></i>
+                </label>
+
+                <button class="ctrl-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="ctrl-btn"><i class="fas fa-redo"></i></button>
+            </div>
+
+            <div class="device-pill">
+                <i class="fas fa-headphones-alt"></i>
+                Airpods Pro (Dave)
+            </div>
+        </div>
+
+        <!-- 3. RIGHT TRACK LIST -->
+        <div class="right-panel">
+            <div class="right-header">Track list</div>
+
+            <!-- List Item 1 -->
+            <div class="track-item">
+                <img src="https://via.placeholder.com/50/FFB6C1/333" class="track-img">
+                <div class="track-info">
+                    <div class="track-title">Magazine</div>
+                    <div class="track-artist">$uicideboy$</div>
+                </div>
+                <div class="track-time">2:14</div>
+            </div>
+
+            <!-- List Item 2 -->
+            <div class="track-item">
+                <img src="https://via.placeholder.com/50/87CEEB/333" class="track-img">
+                <div class="track-info">
+                    <div class="track-title">Ice Cove II</div>
+                    <div class="track-artist">Lebanon Hanover</div>
+                </div>
+                <div class="track-time">2:54</div>
+            </div>
+
+            <!-- List Item 3 -->
+            <div class="track-item">
+                <img src="https://via.placeholder.com/50/98FB98/333" class="track-img">
+                <div class="track-info">
+                    <div class="track-title">My Pride</div>
+                    <div class="track-artist">Sydney Valette</div>
+                </div>
+                <div class="track-time">4:19</div>
+            </div>
+
+            <!-- List Item 4 (Activeish) -->
+            <div class="track-item" style="background: #f0f9f4;">
+                <img src="https://via.placeholder.com/50/FFD700/333" class="track-img">
+                <div class="track-info">
+                    <div class="track-title">BUTTERFLY EFFECT</div>
+                    <div class="track-artist">Travis Scott</div>
+                </div>
+                <div class="track-time">4:24</div>
+            </div>
+            
+             <!-- List Item 5 -->
+             <div class="track-item">
+                <img src="https://via.placeholder.com/50/DDA0DD/333" class="track-img">
+                <div class="track-info">
+                    <div class="track-title">Milk It</div>
+                    <div class="track-artist">Nirvana</div>
+                </div>
+                <div class="track-time">3:55</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
